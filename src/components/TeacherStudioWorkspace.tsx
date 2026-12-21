@@ -115,22 +115,22 @@ export function TeacherStudioWorkspace({
   };
 
   return (
-    <div className="max-w-5xl mx-auto space-y-6">
-      <section className="no-print bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-5">
+    <div className="max-w-5xl mx-auto space-y-5 sm:space-y-6">
+      <section className="no-print bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-6 space-y-4 sm:space-y-5">
         <div className="space-y-1">
           <div className="text-xs text-slate-500 dark:text-slate-400">
             მხარდამჭერი სივრცე · საგნის მასწავლებლებისთვის
           </div>
-          <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+          <h2 className="text-lg sm:text-xl font-semibold text-slate-900 dark:text-slate-50">
             მასწავლებლის სასწავლო სტუდია
           </h2>
-          <p className="text-sm text-slate-600 dark:text-slate-400">
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
             შექმენი გაკვეთილის მოკლე კონსპექტი, 3 დონეზე დიფერენცირებული სავარჯიშოები და მოსწავლეთა ტიპური შეცდომების გზამკვლევი წამებში.
           </p>
         </div>
 
-        <form onSubmit={handleGenerate} className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
-          <div className="sm:col-span-3">
+        <form onSubmit={handleGenerate} className="grid grid-cols-2 sm:grid-cols-12 gap-3 items-end">
+          <div className="col-span-1 sm:col-span-3">
             <label
               htmlFor="teacher-subject"
               className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5"
@@ -141,7 +141,7 @@ export function TeacherStudioWorkspace({
               id="teacher-subject"
               value={subject}
               onChange={(e) => onSubjectChange(e.target.value as SubjectId)}
-              className="w-full bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2.5 text-sm text-slate-800 dark:text-slate-100"
+              className="w-full min-h-[44px] bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2.5 text-base sm:text-sm text-slate-800 dark:text-slate-100"
             >
               {SUBJECTS.map((s) => (
                 <option key={s.id} value={s.id}>
@@ -151,7 +151,7 @@ export function TeacherStudioWorkspace({
             </select>
           </div>
 
-          <div className="sm:col-span-2">
+          <div className="col-span-1 sm:col-span-2">
             <label
               htmlFor="teacher-grade"
               className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5"
@@ -162,7 +162,7 @@ export function TeacherStudioWorkspace({
               id="teacher-grade"
               value={grade}
               onChange={(e) => onGradeChange(e.target.value as GradeId)}
-              className="w-full bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2.5 text-sm text-slate-800 dark:text-slate-100"
+              className="w-full min-h-[44px] bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2.5 text-base sm:text-sm text-slate-800 dark:text-slate-100"
             >
               {GRADES.map((g) => (
                 <option key={g} value={g}>
@@ -172,7 +172,7 @@ export function TeacherStudioWorkspace({
             </select>
           </div>
 
-          <div className="sm:col-span-7 flex flex-col sm:flex-row gap-2">
+          <div className="col-span-2 sm:col-span-7 flex flex-col sm:flex-row gap-2.5 sm:gap-2">
             <div className="flex-1">
               <label
                 htmlFor="teacher-topic"
@@ -190,14 +190,14 @@ export function TeacherStudioWorkspace({
                   if (error) setError(null);
                 }}
                 placeholder="მაგ: პითაგორას თეორემა, ომის კანონი, ვეფხისტყაოსანი..."
-                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
+                className="w-full min-h-[46px] sm:min-h-[44px] rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3.5 py-2.5 text-base sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
               />
             </div>
 
             <button
               type="submit"
               disabled={isLoading}
-              className="nabiji-press nabiji-shimmer-sweep inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-slate-900 dark:bg-blue-600 rounded-lg hover:bg-slate-800 dark:hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap shrink-0 cursor-pointer"
+              className="nabiji-press nabiji-shimmer-sweep w-full sm:w-auto min-h-[46px] sm:min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-slate-900 dark:bg-blue-600 rounded-lg hover:bg-slate-800 dark:hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap shrink-0 cursor-pointer"
             >
               {isLoading ? (
                 <>
@@ -264,11 +264,11 @@ export function TeacherStudioWorkspace({
               </div>
               <h3 className="text-lg font-semibold">{pkg.worksheetTitle}</h3>
             </div>
-            <div className="no-print flex flex-wrap items-center gap-2.5">
+            <div className="no-print grid grid-cols-1 min-[420px]:grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto">
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="nabiji-press inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-100 rounded-lg whitespace-nowrap shrink-0 cursor-pointer"
+                className="nabiji-press min-h-[42px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-100 rounded-lg whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Printer className="w-3.5 h-3.5" />
                 ამობეჭდვა / PDF
@@ -276,7 +276,7 @@ export function TeacherStudioWorkspace({
               <button
                 type="button"
                 onClick={handleCopyAll}
-                className={`nabiji-press inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-100 rounded-lg whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`nabiji-press min-h-[42px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-100 rounded-lg whitespace-nowrap shrink-0 cursor-pointer ${
                   copiedFlag ? "animate-nabiji-pop" : ""
                 }`}
               >
@@ -292,7 +292,7 @@ export function TeacherStudioWorkspace({
                   type="button"
                   disabled={savedFlag}
                   onClick={handleSave}
-                  className="nabiji-press inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold bg-blue-600 hover:bg-blue-700 disabled:bg-emerald-600 text-white rounded-lg whitespace-nowrap shrink-0 cursor-pointer"
+                  className="nabiji-press min-[420px]:col-span-2 sm:col-span-1 min-h-[42px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-semibold bg-blue-600 hover:bg-blue-700 disabled:bg-emerald-600 text-white rounded-lg whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <BookmarkCheck className="w-3.5 h-3.5" />
                   {savedFlag ? "შენახულია ბიბლიოთეკაში" : "ბიბლიოთეკაში შენახვა"}
@@ -300,7 +300,7 @@ export function TeacherStudioWorkspace({
               ) : (
                 <Link
                   to="/login"
-                  className="nabiji-press inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white rounded-lg whitespace-nowrap shrink-0"
+                  className="nabiji-press min-[420px]:col-span-2 sm:col-span-1 min-h-[42px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white rounded-lg whitespace-nowrap shrink-0"
                 >
                   <LogIn className="w-3.5 h-3.5" />
                   შედი შესანახად
@@ -310,7 +310,7 @@ export function TeacherStudioWorkspace({
           </div>
 
           {/* 1. Short Conspectus */}
-          <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-4">
+          <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-6 space-y-4">
             <div className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-slate-100">
               <BookOpen className="w-4 h-4 text-blue-600 dark:text-blue-400" />
               მოკლე კონსპექტი გაკვეთილისთვის
@@ -401,7 +401,7 @@ export function TeacherStudioWorkspace({
           </section>
 
           {/* 3. Typical Mistakes */}
-          <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-4">
+          <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-6 space-y-4">
             <div className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-slate-100">
               <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400" />
               მოსწავლეთა ტიპური შეცდომები და უკუკავშირი

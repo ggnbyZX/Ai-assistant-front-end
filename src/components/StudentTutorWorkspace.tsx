@@ -204,13 +204,13 @@ export function StudentTutorWorkspace({
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-start">
       {/* Left / Primary Interactive Stage (65%) */}
-      <div className="lg:col-span-8 space-y-6">
+      <div className="lg:col-span-8 space-y-5 sm:space-y-6">
         {/* Subject & Grade Controls */}
-        <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-5">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-lg">
+        <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-4 sm:space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-lg">
               {SUBJECTS.map((item) => {
                 const active = item.id === subject;
                 return (
@@ -218,7 +218,7 @@ export function StudentTutorWorkspace({
                     key={item.id}
                     type="button"
                     onClick={() => onSubjectChange(item.id)}
-                    className={`px-3.5 py-2 text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-blue-600 ${
+                    className={`px-3 sm:px-3.5 py-2.5 sm:py-2 min-h-[42px] sm:min-h-0 text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-blue-600 ${
                       active
                         ? "bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-50 shadow-xs"
                         : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
@@ -230,7 +230,7 @@ export function StudentTutorWorkspace({
               })}
             </div>
 
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center justify-between sm:justify-start gap-2 shrink-0">
               <label
                 htmlFor="grade-select"
                 className="text-xs font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap"
@@ -241,7 +241,7 @@ export function StudentTutorWorkspace({
                 id="grade-select"
                 value={grade}
                 onChange={(e) => onGradeChange(e.target.value as GradeId)}
-                className="bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-sm font-medium text-slate-800 dark:text-slate-100 cursor-pointer focus-visible:outline-2 focus-visible:outline-blue-600"
+                className="flex-1 sm:flex-none bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2.5 sm:py-2 min-h-[42px] sm:min-h-0 text-base sm:text-sm font-medium text-slate-800 dark:text-slate-100 cursor-pointer focus-visible:outline-2 focus-visible:outline-blue-600"
               >
                 {GRADES.map((g) => (
                   <option key={g} value={g}>
@@ -335,7 +335,7 @@ export function StudentTutorWorkspace({
                 </div>
               )}
 
-              <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-col-reverse sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-2.5 sm:gap-3">
                 <div className="flex items-center gap-2">
                   <input
                     ref={fileInputRef}
@@ -347,7 +347,7 @@ export function StudentTutorWorkspace({
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="nabiji-press w-full sm:w-auto inline-flex items-center justify-center gap-2 px-3.5 py-2.5 sm:py-2 min-h-[44px] sm:min-h-0 text-xs font-medium text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     <Camera className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                     ფოტოთი ატვირთვა
@@ -360,7 +360,7 @@ export function StudentTutorWorkspace({
                 <button
                   type="submit"
                   disabled={isBusy}
-                  className="nabiji-press nabiji-shimmer-sweep inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-blue-600 rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap shrink-0 cursor-pointer"
+                  className="nabiji-press nabiji-shimmer-sweep w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 sm:py-2.5 min-h-[46px] sm:min-h-0 text-sm font-semibold text-white bg-blue-600 rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   {loadingAction === "start" ? (
                     <>
@@ -387,9 +387,9 @@ export function StudentTutorWorkspace({
                       type="button"
                       disabled={isBusy}
                       onClick={() => handlePickSample(sample)}
-                      className="group nabiji-press text-left px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/60 hover:bg-blue-50/60 dark:hover:bg-blue-950/40 hover:border-blue-300 dark:hover:border-blue-700 text-sm text-slate-700 dark:text-slate-200 flex items-center justify-between gap-3 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="group nabiji-press text-left px-3.5 py-3 sm:py-2.5 min-h-[44px] rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/60 hover:bg-blue-50/60 dark:hover:bg-blue-950/40 hover:border-blue-300 dark:hover:border-blue-700 text-sm text-slate-700 dark:text-slate-200 flex items-center justify-between gap-3 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                     >
-                      <span className="truncate">{sample}</span>
+                      <span className="line-clamp-2 sm:truncate leading-snug">{sample}</span>
                       <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all shrink-0" />
                     </button>
                   ))}
@@ -441,7 +441,7 @@ export function StudentTutorWorkspace({
               if (turn.sender === "student") {
                 return (
                   <div key={turn.id} className="flex justify-end animate-nabiji-slide-right">
-                    <div className="max-w-xl bg-slate-900 dark:bg-slate-800 text-slate-50 rounded-2xl rounded-br-sm px-4 py-3 space-y-2 border border-slate-800 dark:border-slate-700 shadow-sm">
+                    <div className="max-w-[92%] sm:max-w-xl bg-slate-900 dark:bg-slate-800 text-slate-50 rounded-2xl rounded-br-sm px-4 py-3 space-y-2 border border-slate-800 dark:border-slate-700 shadow-sm">
                       <div className="text-xs text-slate-400 flex items-center gap-1.5">
                         {turn.imagePreview && <ImageIcon className="w-3.5 h-3.5 text-blue-400" />}
                         <span>{turn.kind === "problem" ? "შენი კითხვა" : "შენი მცდელობა"}</span>
@@ -466,7 +466,7 @@ export function StudentTutorWorkspace({
               return (
                 <div
                   key={turn.id}
-                  className={`animate-nabiji-slide-left rounded-2xl p-5 border space-y-3 shadow-xs ${
+                  className={`animate-nabiji-slide-left rounded-2xl p-4 sm:p-5 border space-y-3 shadow-xs ${
                     isSolvedFeedback
                       ? "bg-emerald-50/80 dark:bg-emerald-950/35 border-emerald-300 dark:border-emerald-700"
                       : isExplanation
@@ -570,13 +570,13 @@ export function StudentTutorWorkspace({
                       onClick={() =>
                         setTurnReactions((prev) => ({ ...prev, [turn.id]: "understood" }))
                       }
-                      className={`nabiji-press inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium cursor-pointer ${
+                      className={`nabiji-press inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-2.5 sm:py-1 rounded-full text-xs sm:text-[11px] font-medium cursor-pointer ${
                         reaction === "understood"
                           ? "bg-emerald-600 text-white animate-nabiji-pop"
                           : "bg-white/80 dark:bg-slate-900/70 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700 hover:border-emerald-400"
                       }`}
                     >
-                      <ThumbsUp className="w-3 h-3" />
+                      <ThumbsUp className="w-3.5 h-3.5 sm:w-3 sm:h-3" />
                       {reaction === "understood" ? "გასაგებია!" : "გამომადგა"}
                     </button>
                     <button
@@ -584,13 +584,13 @@ export function StudentTutorWorkspace({
                       onClick={() =>
                         setTurnReactions((prev) => ({ ...prev, [turn.id]: "aha" }))
                       }
-                      className={`nabiji-press inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium cursor-pointer ${
+                      className={`nabiji-press inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-2.5 sm:py-1 rounded-full text-xs sm:text-[11px] font-medium cursor-pointer ${
                         reaction === "aha"
                           ? "bg-amber-500 text-white animate-nabiji-wiggle"
                           : "bg-white/80 dark:bg-slate-900/70 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700 hover:border-amber-400"
                       }`}
                     >
-                      <Sparkles className="w-3 h-3" />
+                      <Sparkles className="w-3.5 h-3.5 sm:w-3 sm:h-3" />
                       {reaction === "aha" ? "აჰა, იდეა გაჩნდა!" : "საინტერესო ბიძგია"}
                     </button>
                   </div>
@@ -636,7 +636,7 @@ export function StudentTutorWorkspace({
 
             {/* Student Attempt & Action Deck (shown once initial AI hint has arrived) */}
             {hasAiTurn && (
-              <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4">
+              <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-4">
                 {status !== "solved" && !hasFullExplanation && (
                   <form onSubmit={handleSubmitAttempt} className="space-y-3">
                     <label
@@ -645,7 +645,7 @@ export function StudentTutorWorkspace({
                     >
                       ჩაწერე შენი მცდელობა ან მომდევნო ნაბიჯი
                     </label>
-                    <div className="flex flex-col sm:flex-row gap-3">
+                    <div className="flex flex-col sm:flex-row gap-2.5 sm:gap-3">
                       <input
                         ref={attemptInputRef}
                         id="attempt-input"
@@ -657,12 +657,12 @@ export function StudentTutorWorkspace({
                           if (confirmFullExplain) setConfirmFullExplain(false);
                         }}
                         placeholder="მაგ: რიცხვებია 2 და 3, ან x = 2, x = 3..."
-                        className="flex-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-950 px-4 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-600 focus:outline-none"
+                        className="flex-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-950 px-4 py-3 sm:py-2.5 min-h-[46px] sm:min-h-0 text-base sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-600 focus:outline-none"
                       />
                       <button
                         type="submit"
                         disabled={isBusy}
-                        className="nabiji-press inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-amber-600 rounded-lg hover:bg-amber-700 disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap shrink-0 cursor-pointer"
+                        className="nabiji-press w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 sm:py-2.5 min-h-[46px] sm:min-h-0 text-sm font-semibold text-white bg-amber-600 rounded-lg hover:bg-amber-700 disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap shrink-0 cursor-pointer"
                       >
                         {loadingAction === "check_attempt" ? (
                           <>
@@ -686,8 +686,8 @@ export function StudentTutorWorkspace({
                   </p>
                 )}
 
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                  <div className="flex flex-wrap items-center gap-2.5">
+                <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-2.5 sm:gap-3 pt-1">
+                  <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2">
                     {status !== "solved" && !hasFullExplanation && hintLevel < 3 && (
                       <button
                         type="button"
@@ -697,7 +697,7 @@ export function StudentTutorWorkspace({
                           setConfirmFullExplain(false);
                           void onRequestNextHint();
                         }}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-slate-800 dark:text-slate-100 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="nabiji-press w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 min-h-[44px] sm:min-h-0 text-sm font-medium text-slate-800 dark:text-slate-100 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                       >
                         {loadingAction === "next_hint" ? (
                           <Loader2 className="w-4 h-4 animate-spin text-amber-600 dark:text-amber-400" />
@@ -711,7 +711,7 @@ export function StudentTutorWorkspace({
                     )}
 
                     {status !== "solved" && !hasFullExplanation && hintLevel >= 3 && (
-                      <span className="text-xs text-slate-500 dark:text-slate-400 px-2 py-1">
+                      <span className="text-xs text-slate-500 dark:text-slate-400 px-2 py-1 text-center sm:text-left">
                         3/3 მინიშნება გახსნილია
                       </span>
                     )}
@@ -726,23 +726,23 @@ export function StudentTutorWorkspace({
                             ? "სრული ნაბიჯ-ნაბიჯ ახსნის ნახვა"
                             : "ჯერ სცადე შენი ნაბიჯის ჩაწერა"
                         }
-                        className={`inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
+                        className={`nabiji-press w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 min-h-[44px] sm:min-h-0 text-sm font-medium rounded-lg transition-colors text-center cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
                           confirmFullExplain
                             ? "text-amber-900 dark:text-amber-100 bg-amber-100 dark:bg-amber-900/50 border border-amber-300 dark:border-amber-700 hover:bg-amber-200/80"
                             : "text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800"
                         }`}
                       >
                         {loadingAction === "full_explanation" ? (
-                          <Loader2 className="w-4 h-4 animate-spin text-slate-500 dark:text-slate-400" />
+                          <Loader2 className="w-4 h-4 animate-spin text-slate-500 dark:text-slate-400 shrink-0" />
                         ) : (
-                          <BookOpen className="w-4 h-4 text-slate-500 dark:text-slate-400" />
+                          <BookOpen className="w-4 h-4 text-slate-500 dark:text-slate-400 shrink-0" />
                         )}
                         {loadingAction === "full_explanation"
                           ? "მზადდება სრული ახსნა..."
                           : hasAttempted
                             ? "სრული ახსნის ნახვა"
                             : confirmFullExplain
-                              ? "დადასტურება: სრული ახსნის ნახვა"
+                              ? "დადასტურება: სრული ახსნა"
                               : "სრული ახსნა"}
                       </button>
                     )}
@@ -751,7 +751,7 @@ export function StudentTutorWorkspace({
                   <button
                     type="button"
                     onClick={() => onOpenQuizForProblem(problemText)}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/60 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="nabiji-press w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 min-h-[44px] sm:min-h-0 text-sm font-semibold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/60 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     სწრაფი ქვიზი ამ თემაზე
                     <ArrowRight className="w-4 h-4" />
@@ -821,19 +821,19 @@ export function StudentTutorWorkspace({
           </ol>
 
           <div className="pt-3 border-t border-slate-800 grid grid-cols-3 gap-2 text-center">
-            <div className="bg-slate-800/70 rounded-lg p-2.5">
-              <div className="text-lg font-semibold tabular-nums">{hasStarted ? hintLevel : 0}/3</div>
-              <div className="text-[11px] text-slate-400">მინიშნება</div>
+            <div className="bg-slate-800/70 rounded-lg p-2 sm:p-2.5 min-w-0">
+              <div className="text-base sm:text-lg font-semibold tabular-nums">{hasStarted ? hintLevel : 0}/3</div>
+              <div className="text-[11px] text-slate-400 truncate">მინიშნება</div>
             </div>
-            <div className="bg-slate-800/70 rounded-lg p-2.5">
-              <div className="text-lg font-semibold tabular-nums">{attemptsCount}</div>
-              <div className="text-[11px] text-slate-400">მცდელობა</div>
+            <div className="bg-slate-800/70 rounded-lg p-2 sm:p-2.5 min-w-0">
+              <div className="text-base sm:text-lg font-semibold tabular-nums">{attemptsCount}</div>
+              <div className="text-[11px] text-slate-400 truncate">მცდელობა</div>
             </div>
-            <div className="bg-slate-800/70 rounded-lg p-2.5">
-              <div className="text-sm font-semibold pt-1">
+            <div className="bg-slate-800/70 rounded-lg p-2 sm:p-2.5 min-w-0">
+              <div className="text-xs sm:text-sm font-semibold pt-1 truncate">
                 {status === "solved" ? "ამოხსნილია" : hasStarted ? "პროცესშია" : "მზადაა"}
               </div>
-              <div className="text-[11px] text-slate-400">სტატუსი</div>
+              <div className="text-[11px] text-slate-400 truncate">სტატუსი</div>
             </div>
           </div>
         </div>

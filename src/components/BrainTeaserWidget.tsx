@@ -73,9 +73,13 @@ export function BrainTeaserWidget({ subject, grade }: BrainTeaserWidgetProps) {
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4"
+          onClick={() => setIsOpen(false)}
+          className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4"
         >
-          <div className="max-w-md w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 space-y-4 shadow-2xl animate-nabiji-pop">
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="max-w-md w-full max-h-[90dvh] overflow-y-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-5 sm:p-6 space-y-4 shadow-2xl animate-nabiji-pop"
+          >
             <div className="flex items-center justify-between gap-3">
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-700 dark:text-amber-400">
                 <Sparkles className="w-3.5 h-3.5" />
@@ -85,7 +89,7 @@ export function BrainTeaserWidget({ subject, grade }: BrainTeaserWidgetProps) {
                 type="button"
                 aria-label="დახურვა"
                 onClick={() => setIsOpen(false)}
-                className="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded-lg cursor-pointer"
+                className="p-2 min-w-[36px] min-h-[36px] flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded-lg cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>

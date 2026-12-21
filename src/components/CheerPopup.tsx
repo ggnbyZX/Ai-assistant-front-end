@@ -17,7 +17,7 @@ export function CheerPopup({ cheer, onDismiss, onLaunchQuiz }: CheerPopupProps) 
       <div
         role="status"
         aria-live="polite"
-        className="fixed bottom-5 right-5 z-50 max-w-sm w-[calc(100%-2.5rem)] animate-nabiji-pop"
+        className="fixed mb-safe-nav left-3 right-3 sm:left-auto sm:right-5 z-50 sm:max-w-sm sm:w-full animate-nabiji-pop"
       >
         <div className="bg-slate-900 dark:bg-slate-800 text-slate-50 border border-slate-700/90 rounded-2xl p-4 shadow-xl flex items-center gap-3">
           <NabijiMascot mood="cheering" size="sm" />
@@ -47,9 +47,13 @@ export function CheerPopup({ cheer, onDismiss, onLaunchQuiz }: CheerPopupProps) 
       <div
         role="dialog"
         aria-modal="true"
-        className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4"
+        onClick={onDismiss}
+        className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4"
       >
-        <div className="max-w-md w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 space-y-5 shadow-2xl animate-nabiji-pop">
+        <div
+          onClick={(e) => e.stopPropagation()}
+          className="max-w-md w-full max-h-[90dvh] overflow-y-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-5 sm:p-6 space-y-5 shadow-2xl animate-nabiji-pop"
+        >
           <div className="flex items-start justify-between gap-4">
             <div className="flex items-center gap-3">
               <NabijiMascot mood="celebrating" size="md" />
@@ -88,11 +92,11 @@ export function CheerPopup({ cheer, onDismiss, onLaunchQuiz }: CheerPopupProps) 
             </div>
           )}
 
-          <div className="flex flex-wrap items-center justify-end gap-2.5 pt-1">
+          <div className="flex flex-col-reverse sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-end gap-2.5 pt-1">
             <button
               type="button"
               onClick={onDismiss}
-              className="nabiji-press px-4 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg transition-colors cursor-pointer"
+              className="nabiji-press w-full sm:w-auto min-h-[44px] sm:min-h-0 px-4 py-2.5 sm:py-2 text-sm font-medium text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg transition-colors cursor-pointer"
             >
               გაგრძელება
             </button>
@@ -103,7 +107,7 @@ export function CheerPopup({ cheer, onDismiss, onLaunchQuiz }: CheerPopupProps) 
                   onDismiss();
                   onLaunchQuiz();
                 }}
-                className="nabiji-press px-4 py-2 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors cursor-pointer"
+                className="nabiji-press w-full sm:w-auto min-h-[44px] sm:min-h-0 px-4 py-2.5 sm:py-2 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors cursor-pointer"
               >
                 სწრაფი ქვიზით შემოწმება
               </button>

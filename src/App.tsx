@@ -819,18 +819,18 @@ function AppShell() {
   const isTutorHome = location.pathname === "/" && turns.length === 0;
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col transition-colors">
+    <div className="min-h-screen overflow-x-clip bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col transition-colors">
       <Navbar user={user} authReady={authReady} onLogout={handleLogout} />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 py-4 sm:py-6 space-y-5 sm:space-y-6">
         {/* Workspace Utility Row */}
-        <div className="no-print flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
-          <span>სასკოლო AI სივრცე · მე-{grade} კლასი</span>
+        <div className="no-print flex flex-wrap items-center justify-between gap-2.5 text-xs text-slate-500 dark:text-slate-400">
+          <span className="font-medium">სასკოლო AI სივრცე · მე-{grade} კლასი</span>
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => navigate("/progress")}
-              className="nabiji-press inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-amber-200 dark:border-amber-800/70 bg-amber-50/80 dark:bg-amber-950/40 text-amber-800 dark:text-amber-200 font-semibold whitespace-nowrap shrink-0 cursor-pointer"
+              className="nabiji-press inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[38px] rounded-lg border border-amber-200 dark:border-amber-800/70 bg-amber-50/80 dark:bg-amber-950/40 text-amber-800 dark:text-amber-200 font-semibold whitespace-nowrap shrink-0 cursor-pointer"
               title="ჩემი პროგრესის ნახვა"
             >
               <Award className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
@@ -839,17 +839,17 @@ function AppShell() {
             <button
               type="button"
               onClick={() => setIsDark((d) => !d)}
-              className="nabiji-press inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 whitespace-nowrap shrink-0 cursor-pointer"
+              className="nabiji-press inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[38px] rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 whitespace-nowrap shrink-0 cursor-pointer"
             >
               {isDark ? (
                 <>
                   <Sun className="w-3.5 h-3.5 text-amber-400" />
-                  დღის რეჟიმი
+                  <span className="hidden min-[380px]:inline">დღის რეჟიმი</span>
                 </>
               ) : (
                 <>
                   <Moon className="w-3.5 h-3.5 text-slate-600" />
-                  ღამის რეჟიმი
+                  <span className="hidden min-[380px]:inline">ღამის რეჟიმი</span>
                 </>
               )}
             </button>
@@ -882,16 +882,16 @@ function AppShell() {
               </span>
             </div>
 
-            <div className="relative z-10 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-              <div className="space-y-3 max-w-2xl">
-                <div className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-400">
-                  <Sparkles className="w-3.5 h-3.5 animate-pulse" />
+            <div className="relative z-10 p-4 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6">
+              <div className="space-y-2.5 sm:space-y-3 max-w-2xl">
+                <div className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-medium text-amber-400">
+                  <Sparkles className="w-3.5 h-3.5 animate-pulse shrink-0" />
                   <span>ჭკვიანი სასკოლო AI ასისტენტი · 7–12 კლასი</span>
                 </div>
-                <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-balance">
+                <h1 className="text-xl sm:text-3xl font-bold tracking-tight leading-snug text-balance">
                   არა მზა პასუხი — გააზრებული პირველი ნაბიჯი ყოველ გაკვეთილზე
                 </h1>
-                <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
+                <p className="text-xs sm:text-base text-slate-200 leading-relaxed">
                   „ნაბიჯი“ არ გიწერს მზა დავალებას გადასაწერად. ის გაძლევს ზუსტ საწყის ბიძგს, ამოწმებს შენს მცდელობას და გეხმარება ამოცანის დამოუკიდებლად ამოხსნაში.
                 </p>
 
@@ -899,16 +899,16 @@ function AppShell() {
                   <button
                     type="button"
                     onClick={handleMascotTap}
-                    className="nabiji-press group inline-flex items-center gap-3 bg-slate-950/75 hover:bg-slate-950/95 border border-slate-700/90 hover:border-blue-400/70 rounded-2xl px-3.5 py-2 text-left cursor-pointer"
+                    className="nabiji-press group w-full sm:w-auto inline-flex items-center gap-3 bg-slate-950/75 hover:bg-slate-950/95 border border-slate-700/90 hover:border-blue-400/70 rounded-2xl px-3.5 py-2.5 text-left cursor-pointer"
                   >
-                    <div key={mascotJumpKey} className={mascotJumpKey > 0 ? "animate-nabiji-wiggle" : ""}>
+                    <div key={mascotJumpKey} className={`shrink-0 ${mascotJumpKey > 0 ? "animate-nabiji-wiggle" : ""}`}>
                       <NabijiMascot mood={mascotQuoteIdx !== null ? "cheering" : "idle"} size="sm" />
                     </div>
-                    <div className="text-xs">
+                    <div className="text-xs min-w-0">
                       <div className="font-semibold text-blue-300 group-hover:text-blue-200">
                         {mascotQuoteIdx !== null ? "ნაბიჯი-ბოტი ამბობს:" : "დამიწკაპე გამხნევებისთვის!"}
                       </div>
-                      <div className="text-slate-200 max-w-xs sm:max-w-sm">
+                      <div className="text-slate-200 sm:max-w-sm leading-snug">
                         {mascotQuoteIdx !== null
                           ? HERO_MASCOT_QUOTES[mascotQuoteIdx]
                           : "გამარჯობა! მზად ვარ ერთად ამოვხსნათ დღევანდელი ამოცანები."}
@@ -918,18 +918,18 @@ function AppShell() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-3 shrink-0 text-left">
-                <div className="nabiji-card-hover bg-slate-950/75 backdrop-blur-xs border border-slate-700/80 rounded-xl p-3.5">
-                  <div className="text-xs text-slate-400">მეთოდი</div>
-                  <div className="text-sm font-semibold text-white mt-1">სოკრატული</div>
+              <div className="flex flex-wrap gap-2 sm:grid sm:grid-cols-3 sm:gap-3 shrink-0 text-left">
+                <div className="nabiji-card-hover bg-slate-950/75 backdrop-blur-xs border border-slate-700/80 rounded-xl px-3 py-2.5 sm:p-3.5">
+                  <div className="text-[11px] sm:text-xs text-slate-400">მეთოდი</div>
+                  <div className="text-xs sm:text-sm font-semibold text-white mt-0.5 sm:mt-1">სოკრატული</div>
                 </div>
-                <div className="nabiji-card-hover bg-slate-950/75 backdrop-blur-xs border border-slate-700/80 rounded-xl p-3.5">
-                  <div className="text-xs text-slate-400">ფოტო-ამოცნობა</div>
-                  <div className="text-sm font-semibold text-white mt-1">მხარდაჭერილი</div>
+                <div className="nabiji-card-hover bg-slate-950/75 backdrop-blur-xs border border-slate-700/80 rounded-xl px-3 py-2.5 sm:p-3.5">
+                  <div className="text-[11px] sm:text-xs text-slate-400">ფოტო-ამოცნობა</div>
+                  <div className="text-xs sm:text-sm font-semibold text-white mt-0.5 sm:mt-1">მხარდაჭერილი</div>
                 </div>
-                <div className="nabiji-card-hover bg-slate-950/75 backdrop-blur-xs border border-slate-700/80 rounded-xl p-3.5">
-                  <div className="text-xs text-slate-400">მხარდაჭერა</div>
-                  <div className="text-sm font-semibold text-white mt-1 tabular-nums">24/7 ღია</div>
+                <div className="nabiji-card-hover bg-slate-950/75 backdrop-blur-xs border border-slate-700/80 rounded-xl px-3 py-2.5 sm:p-3.5">
+                  <div className="text-[11px] sm:text-xs text-slate-400">მხარდაჭერა</div>
+                  <div className="text-xs sm:text-sm font-semibold text-white mt-0.5 sm:mt-1 tabular-nums">24/7 ღია</div>
                 </div>
               </div>
             </div>

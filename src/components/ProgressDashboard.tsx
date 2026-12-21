@@ -335,35 +335,35 @@ export function ProgressDashboard({
       </div>
 
       {/* KPI Strip */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="nabiji-card-hover bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-1">
-          <div className="text-xs text-slate-500 dark:text-slate-400">დაგროვილი ქულა</div>
-          <div className="text-2xl font-semibold text-slate-900 dark:text-slate-50 tabular-nums">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="nabiji-card-hover bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 sm:p-5 space-y-1">
+          <div className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">დაგროვილი ქულა</div>
+          <div className="text-xl sm:text-2xl font-semibold text-slate-900 dark:text-slate-50 tabular-nums">
             {totalPoints}
           </div>
         </div>
-        <div className="nabiji-card-hover bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-1">
-          <div className="text-xs text-slate-500 dark:text-slate-400">ამოხსნილი ამოცანა</div>
-          <div className="text-2xl font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums">
+        <div className="nabiji-card-hover bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 sm:p-5 space-y-1">
+          <div className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">ამოხსნილი ამოცანა</div>
+          <div className="text-xl sm:text-2xl font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums">
             {solvedCount} / {sessions.length}
           </div>
         </div>
-        <div className="nabiji-card-hover bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-1">
-          <div className="text-xs text-slate-500 dark:text-slate-400">გავლილი ქვიზი</div>
-          <div className="text-2xl font-semibold text-blue-700 dark:text-blue-400 tabular-nums">
+        <div className="nabiji-card-hover bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 sm:p-5 space-y-1">
+          <div className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">გავლილი ქვიზი</div>
+          <div className="text-xl sm:text-2xl font-semibold text-blue-700 dark:text-blue-400 tabular-nums">
             {quizResults.length}
           </div>
         </div>
-        <div className="nabiji-card-hover bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-1">
-          <div className="text-xs text-slate-500 dark:text-slate-400">შენახული მასალა</div>
-          <div className="text-2xl font-semibold text-slate-900 dark:text-slate-50 tabular-nums">
+        <div className="nabiji-card-hover bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 sm:p-5 space-y-1">
+          <div className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">შენახული მასალა</div>
+          <div className="text-xl sm:text-2xl font-semibold text-slate-900 dark:text-slate-50 tabular-nums">
             {teacherMaterials.length}
           </div>
         </div>
       </div>
 
       {/* Visual Subject Breakdown */}
-      <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-4">
+      <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-6 space-y-4">
         <div className="flex items-center gap-2">
           <BarChart3 className="w-4 h-4 text-blue-600 dark:text-blue-400" />
           <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100">
@@ -400,14 +400,14 @@ export function ProgressDashboard({
       </section>
 
       {/* Saved Tutoring Sessions — Full CRUD */}
-      <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            <BookOpen className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-            <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100">
-              ამოცანების ისტორია და შენიშვნები (CRUD)
+      <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-6 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-3">
+          <div className="flex items-center gap-2 min-w-0">
+            <BookOpen className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
+            <h3 className="text-sm sm:text-base font-semibold text-slate-900 dark:text-slate-100 truncate">
+              ამოცანების ისტორია და შენიშვნები
             </h3>
-            <span className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+            <span className="text-xs text-slate-500 dark:text-slate-400 tabular-nums shrink-0">
               ({filteredSessions.length})
             </span>
           </div>
@@ -415,7 +415,7 @@ export function ProgressDashboard({
           <button
             type="button"
             onClick={() => setShowCreateForm((s) => !s)}
-            className="nabiji-press inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg cursor-pointer"
+            className="nabiji-press w-full sm:w-auto min-h-[42px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg cursor-pointer"
           >
             {showCreateForm ? <X className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
             {showCreateForm ? "დახურვა" : "ახალი ჩანაწერის დამატება"}
@@ -470,20 +470,20 @@ export function ProgressDashboard({
               value={newProblem}
               onChange={(e) => setNewProblem(e.target.value)}
               placeholder="ჩაწერე ამოცანა ან საკითხი..."
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100"
+              className="w-full min-h-[44px] rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2 text-base sm:text-sm text-slate-900 dark:text-slate-100"
             />
             <input
               type="text"
               value={newNote}
               onChange={(e) => setNewNote(e.target.value)}
               placeholder="პირადი შენიშვნა / დასამახსოვრებელი წესი (არასავალდებულო)..."
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2 text-xs text-slate-900 dark:text-slate-100"
+              className="w-full min-h-[44px] rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2 text-base sm:text-xs text-slate-900 dark:text-slate-100"
             />
             <div className="flex justify-end">
               <button
                 type="submit"
                 disabled={actionBusy}
-                className="nabiji-press inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 rounded-lg cursor-pointer"
+                className="nabiji-press w-full sm:w-auto min-h-[42px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 rounded-lg cursor-pointer"
               >
                 {actionBusy && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                 შენახვა
@@ -494,11 +494,11 @@ export function ProgressDashboard({
 
         {/* Filter & Search Bar */}
         <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0 sm:flex-wrap">
             <button
               type="button"
               onClick={() => setSubjectFilter("all")}
-              className={`px-3 py-1.5 text-xs font-medium rounded-lg cursor-pointer ${
+              className={`px-3.5 py-2 sm:py-1.5 min-h-[38px] sm:min-h-0 text-xs font-medium rounded-lg whitespace-nowrap shrink-0 cursor-pointer ${
                 subjectFilter === "all"
                   ? "bg-slate-900 dark:bg-blue-600 text-white"
                   : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"
@@ -511,7 +511,7 @@ export function ProgressDashboard({
                 key={s.id}
                 type="button"
                 onClick={() => setSubjectFilter(s.id)}
-                className={`px-3 py-1.5 text-xs font-medium rounded-lg cursor-pointer ${
+                className={`px-3.5 py-2 sm:py-1.5 min-h-[38px] sm:min-h-0 text-xs font-medium rounded-lg whitespace-nowrap shrink-0 cursor-pointer ${
                   subjectFilter === s.id
                     ? "bg-slate-900 dark:bg-blue-600 text-white"
                     : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"
@@ -523,13 +523,13 @@ export function ProgressDashboard({
           </div>
 
           <div className="relative sm:w-64">
-            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="ძიება ამოცანებში..."
-              className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 pl-8 pr-3 py-1.5 text-xs text-slate-900 dark:text-slate-100 focus:border-blue-600 focus:outline-none"
+              className="w-full min-h-[42px] sm:min-h-0 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 pl-9 sm:pl-8 pr-3 py-2 sm:py-1.5 text-base sm:text-xs text-slate-900 dark:text-slate-100 focus:border-blue-600 focus:outline-none"
             />
           </div>
         </div>
@@ -620,20 +620,20 @@ export function ProgressDashboard({
                         {sess.status === "solved" ? "ამოხსნილია" : "მიმდინარე"}
                       </span>
                     </div>
-                    <div className="text-sm font-medium text-slate-900 dark:text-slate-100 truncate">
+                    <div className="text-sm font-medium text-slate-900 dark:text-slate-100 line-clamp-2 sm:truncate">
                       {sess.problemText}
                     </div>
                     {sess.personalNote && (
-                      <div className="text-xs text-blue-700 dark:text-blue-300 truncate">
+                      <div className="text-xs text-blue-700 dark:text-blue-300 line-clamp-2 sm:truncate">
                         შენიშვნა: {sess.personalNote}
                       </div>
                     )}
                   </div>
-                  <div className="flex items-center gap-1.5 shrink-0">
+                  <div className="flex items-center gap-2 sm:gap-1.5 shrink-0">
                     <button
                       type="button"
                       onClick={() => void onResumeSession(sess)}
-                      className="nabiji-press inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/60 rounded-lg cursor-pointer"
+                      className="nabiji-press flex-1 sm:flex-none min-h-[40px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-3 py-2 sm:py-1.5 text-xs font-medium text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/60 rounded-lg cursor-pointer"
                     >
                       გახსნა
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -643,7 +643,7 @@ export function ProgressDashboard({
                       aria-label="რედაქტირება"
                       title="რედაქტირება"
                       onClick={() => startEditSession(sess)}
-                      className="p-2 text-slate-400 hover:text-blue-600 rounded-lg transition-colors cursor-pointer"
+                      className="min-h-[40px] min-w-[40px] sm:min-h-0 sm:min-w-0 inline-flex items-center justify-center p-2 text-slate-400 hover:text-blue-600 bg-slate-50 sm:bg-transparent dark:bg-slate-800/60 sm:dark:bg-transparent rounded-lg transition-colors cursor-pointer"
                     >
                       <Edit3 className="w-4 h-4" />
                     </button>
@@ -652,7 +652,7 @@ export function ProgressDashboard({
                       aria-label="წაშლა"
                       title="წაშლა"
                       onClick={() => void handleDelete("sessions", sess.id)}
-                      className="p-2 text-slate-400 hover:text-red-600 rounded-lg transition-colors cursor-pointer"
+                      className="min-h-[40px] min-w-[40px] sm:min-h-0 sm:min-w-0 inline-flex items-center justify-center p-2 text-slate-400 hover:text-red-600 bg-slate-50 sm:bg-transparent dark:bg-slate-800/60 sm:dark:bg-transparent rounded-lg transition-colors cursor-pointer"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -665,8 +665,8 @@ export function ProgressDashboard({
       </section>
 
       {/* Quiz Results & Teacher Materials */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-4">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+        <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-6 space-y-4">
           <div className="flex items-center gap-2">
             <Trophy className="w-4 h-4 text-amber-600 dark:text-amber-400" />
             <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100">
@@ -698,9 +698,9 @@ export function ProgressDashboard({
                         type="button"
                         aria-label="წაშლა"
                         onClick={() => void handleDelete("quizResults", q.id)}
-                        className="p-1.5 text-slate-400 hover:text-red-600 rounded-lg transition-colors cursor-pointer"
+                        className="min-h-[38px] min-w-[38px] sm:min-h-0 sm:min-w-0 inline-flex items-center justify-center p-1.5 text-slate-400 hover:text-red-600 rounded-lg transition-colors cursor-pointer"
                       >
-                        <Trash2 className="w-3.5 h-3.5" />
+                        <Trash2 className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
                       </button>
                     </div>
                   </div>
@@ -710,7 +710,7 @@ export function ProgressDashboard({
           )}
         </section>
 
-        <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-4">
+        <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-6 space-y-4">
           <div className="flex items-center gap-2">
             <BookOpen className="w-4 h-4 text-slate-700 dark:text-slate-300" />
             <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100">
@@ -782,17 +782,17 @@ export function ProgressDashboard({
                         type="button"
                         aria-label="რედაქტირება"
                         onClick={() => startEditMaterial(mat)}
-                        className="p-1.5 text-slate-400 hover:text-blue-600 rounded-lg transition-colors cursor-pointer"
+                        className="min-h-[38px] min-w-[38px] sm:min-h-0 sm:min-w-0 inline-flex items-center justify-center p-1.5 text-slate-400 hover:text-blue-600 rounded-lg transition-colors cursor-pointer"
                       >
-                        <Edit3 className="w-3.5 h-3.5" />
+                        <Edit3 className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
                       </button>
                       <button
                         type="button"
                         aria-label="წაშლა"
                         onClick={() => void handleDelete("teacherMaterials", mat.id)}
-                        className="p-1.5 text-slate-400 hover:text-red-600 rounded-lg transition-colors cursor-pointer"
+                        className="min-h-[38px] min-w-[38px] sm:min-h-0 sm:min-w-0 inline-flex items-center justify-center p-1.5 text-slate-400 hover:text-red-600 rounded-lg transition-colors cursor-pointer"
                       >
-                        <Trash2 className="w-3.5 h-3.5" />
+                        <Trash2 className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
                       </button>
                     </div>
                   </div>

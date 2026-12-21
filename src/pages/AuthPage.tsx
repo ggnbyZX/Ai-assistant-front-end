@@ -78,8 +78,8 @@ export function AuthPage({ mode, onSuccessToast }: AuthPageProps) {
   };
 
   return (
-    <div className="max-w-md mx-auto py-4 animate-nabiji-pop">
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 space-y-6 shadow-sm">
+    <div className="max-w-md mx-auto py-2 sm:py-4 animate-nabiji-pop">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-8 space-y-5 sm:space-y-6 shadow-sm">
         <div className="flex items-center gap-3.5">
           <NabijiMascot mood={isSubmitting ? "thinking" : "cheering"} size="sm" />
           <div className="space-y-0.5">
@@ -130,7 +130,7 @@ export function AuthPage({ mode, onSuccessToast }: AuthPageProps) {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="მაგ: გიორგი ბერიძე"
-                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-950 px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-600 focus:outline-none"
+                className="w-full min-h-[44px] rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-950 px-3.5 py-2.5 text-base sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-600 focus:outline-none"
               />
             </div>
           )}
@@ -149,7 +149,7 @@ export function AuthPage({ mode, onSuccessToast }: AuthPageProps) {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="name@example.com"
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-950 px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-600 focus:outline-none"
+              className="w-full min-h-[44px] rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-950 px-3.5 py-2.5 text-base sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-600 focus:outline-none"
             />
           </div>
 
@@ -169,13 +169,13 @@ export function AuthPage({ mode, onSuccessToast }: AuthPageProps) {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-950 pl-3.5 pr-10 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-600 focus:outline-none"
+                className="w-full min-h-[44px] rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-950 pl-3.5 pr-11 py-2.5 text-base sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-600 focus:outline-none"
               />
               <button
                 type="button"
                 aria-label={showPassword ? "პაროლის დამალვა" : "პაროლის ჩვენება"}
                 onClick={() => setShowPassword((s) => !s)}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 p-2 min-w-[36px] min-h-[36px] flex items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
               >
                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
@@ -183,7 +183,7 @@ export function AuthPage({ mode, onSuccessToast }: AuthPageProps) {
           </div>
 
           {isRegister && (
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-3">
               <div>
                 <label
                   htmlFor="auth-role"
@@ -195,7 +195,7 @@ export function AuthPage({ mode, onSuccessToast }: AuthPageProps) {
                   id="auth-role"
                   value={role}
                   onChange={(e) => setRole(e.target.value === "teacher" ? "teacher" : "student")}
-                  className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm text-slate-900 dark:text-slate-100"
+                  className="w-full min-h-[44px] rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-base sm:text-sm text-slate-900 dark:text-slate-100"
                 >
                   <option value="student">მოსწავლე</option>
                   <option value="teacher">მასწავლებელი</option>
@@ -212,7 +212,7 @@ export function AuthPage({ mode, onSuccessToast }: AuthPageProps) {
                   id="auth-grade"
                   value={grade}
                   onChange={(e) => setGrade(e.target.value as GradeId)}
-                  className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm text-slate-900 dark:text-slate-100"
+                  className="w-full min-h-[44px] rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-base sm:text-sm text-slate-900 dark:text-slate-100"
                 >
                   {GRADES.map((g) => (
                     <option key={g} value={g}>
@@ -227,7 +227,7 @@ export function AuthPage({ mode, onSuccessToast }: AuthPageProps) {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="nabiji-press nabiji-shimmer-sweep w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 disabled:opacity-50 rounded-lg cursor-pointer"
+            className="nabiji-press nabiji-shimmer-sweep w-full min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 disabled:opacity-50 rounded-lg cursor-pointer"
           >
             {isSubmitting ? (
               <>

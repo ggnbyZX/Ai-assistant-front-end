@@ -162,12 +162,12 @@ export function InteractiveGraphCard({ graph, revealRoots }: InteractiveGraphCar
         </svg>
       </div>
 
-      <div className="space-y-1.5">
-        <div className="flex items-center justify-between text-xs text-slate-600 dark:text-slate-400">
+      <div className="space-y-2">
+        <div className="flex flex-col min-[420px]:flex-row min-[420px]:items-center justify-between gap-1 text-xs text-slate-600 dark:text-slate-400">
           <label htmlFor="graph-probe-slider">
             გადაადგილე წერტილი ({graph.xLabel || "x"}) y-ის მნიშვნელობის სანახავად
           </label>
-          <span className="font-mono tabular-nums">
+          <span className="font-mono tabular-nums shrink-0 font-medium text-slate-800 dark:text-slate-200">
             {Math.abs(probeY) < 0.05 ? "y ≈ 0 (იპოვე ფესვი!)" : `y = ${probeY.toFixed(2)}`}
           </span>
         </div>
@@ -179,7 +179,7 @@ export function InteractiveGraphCard({ graph, revealRoots }: InteractiveGraphCar
           step={0.5}
           value={clampedProbeX}
           onChange={(e) => setProbeX(Number(e.target.value))}
-          className="w-full accent-amber-600 cursor-pointer"
+          className="w-full py-2 accent-amber-600 cursor-pointer"
         />
       </div>
     </div>
