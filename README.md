@@ -4,7 +4,16 @@
 
 ეს არის **ნაბიჯი (Nabiji AI)** სოკრატული სასკოლო AI ასისტენტის დამოუკიდებელი **Front-End** აპლიკაცია (React 19 + TypeScript + Vite + React Router + Tailwind CSS v4).
 
+- **ცოცხალი საიტი (Vercel + `/api/*` Proxy):** https://ai-assistant2-front-end.vercel.app
+- **Back-End API (Render):** https://ai-assistant-back-end.onrender.com
 - **Back-End რეპოზიტორი:** https://github.com/ggnbyZX/Ai-assistant-back-end
+
+---
+
+## ერთ ბმულზე მუშაობა (Vercel Proxy)
+
+`vercel.json`-ში გაწერილია `/api/:path*` → `https://ai-assistant-back-end.onrender.com/api/:path*` rewrite წესი.
+ამის წყალობით Front-End-იც და Back-End API-ც ერთსა და იმავე ბმულზე (`https://ai-assistant2-front-end.vercel.app`) მუშაობს — Vercel-ზე `VITE_API_URL`-ის მითითება საჭირო აღარ არის.
 
 ---
 
